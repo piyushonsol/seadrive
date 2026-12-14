@@ -6,7 +6,17 @@ import Drive from "./pages/Drive";
 const App = () => {
   return (
     <>
-      <Toaster />
+      <Toaster
+        position="top-center"
+        containerStyle={{ zIndex: 9999 }}
+        toastOptions={{
+          duration: 900,
+          style: {
+            background: "#1e293b",
+            color: "#fff",
+          },
+        }}
+      />
       <Routes>
         <Route path="/login" element={<Login mode="login" />} />
         <Route path="/register" element={<Login mode="register" />} />
