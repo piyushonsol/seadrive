@@ -1,9 +1,10 @@
-import React from "react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Input } from "../components/ui/Input";
 import { Lock, MailIcon, User2Icon } from "lucide-react";
 import { Button } from "../components/ui/Button";
+import { useAppContext } from "../context/Appcontext";
+
 const Login = ({ mode = "login" }) => {
   const isRegister = mode === "register";
   const navigate = useNavigate();
@@ -15,7 +16,8 @@ const Login = ({ mode = "login" }) => {
   });
 
   const [isLoading, setIsLoading] = useState(false);
-
+  const { isLoggedIn } = useAppContext();
+  const { login, register } = isLoggedIn;
   const updatefield = (key, value) => {
     setForm((prev) => {
       return { ...prev, [key]: value };
@@ -24,12 +26,20 @@ const Login = ({ mode = "login" }) => {
 
   const handlesubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
+    const ok = isRegister
+      ? await register(form.name, form.email, form.password)
+      : await login(form.email, form.password);
+    setIsLoading(false);
+    if (ok) {
+      navigate("/");
+    }
   };
   return (
     <div className="text-zinc-900 min-h-screen flex flex-col md:flex-row">
       {/* Left Side brand intro*/}
       <div
-        className="md:w-1/2 p-8 md:p-12 lg:p-16 bg-linear-to-br from-orange-200 via-red-500 to-violet-800
+        className="md:w-1/2 p-8 md:p-12 lg:p-16 bg-linear-to-br from-white via-sky-100 to-blue-300 text-blue-950 
       border-b md:border-b-0  md:border-r border-zinc-200 flex flex-col justify-between relative overflow-hidden"
       >
         <div className='absolute inset-0 bg-[url("/pattern.svg")]'></div>
@@ -55,7 +65,7 @@ const Login = ({ mode = "login" }) => {
       </div>
 
       {/* Right Side auth form */}
-      <div className="md:w-1/2 p-8 md:p-12 lg:p-16 flex items-center justify-center bg-purple-500">
+      <div className="md:w-1/2 p-8 md:p-12 lg:p-16 flex items-center justify-center bg-gradient-to-br from-blue-50 via-sky-100 to-blue-200">
         <div className="w-full max-w-md space-y-6 animate-fade-in">
           <div>
             <h3 className="text-2xl font-medium text-zinc-900">
@@ -107,6 +117,23 @@ const Login = ({ mode = "login" }) => {
               </span>
             </Button>
           </form>
+          <div className="text-center pt-2">
+            {isRegister ? (
+              <p className="text-sm text-red-700">
+                Already have an account?{" "}
+                <Link classname="" to="/login">
+                  Sign in here
+                </Link>
+              </p>
+            ) : (
+              <p className="text-sm text-red-700">
+                Don't have an account?{" "}
+                <Link classname="" to="/register">
+                  Register here
+                </Link>
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </div>

@@ -1,7 +1,4 @@
-import React from "react";
 import { Toaster } from "react-hot-toast";
-import { BrowserRouter as Router } from "react-router-dom";
-import { useNavigate } from "react-router";
 import { Navigate, Route, Routes } from "react-router";
 import Login from "./pages/Login";
 import Drive from "./pages/Drive";
